@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maideb Traders and Suppliers - Kirana & Cosmetics">
+  <title>Maideb Traders & Suppliers | Kirana & Cosmetics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/maideb-logo.jpg" alt="Maideb Traders and Suppliers logo">
+    <div><h1>MAIDEB TRADERS</h1><p>AND SUPPLIERS · KIRANA & COSMETICS</p></div>
+  </div>
+  <div class="owner"><span>OWNER</span><strong>Ehitbasanta Bhataraaie</strong></div>
+  <button class="admin-open" id="adminOpen">Admin Login</button>
+</header>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">WELCOME TO OUR STORE</span>
+    <h2>गुणस्तरीय सामान,<br><em>उचित मूल्यमा।</em></h2>
+    <p>तपाईंको दैनिक आवश्यकताका किराना तथा कस्मेटिक सामानहरू एउटै ठाउँमा।</p>
+    <a class="hero-cta" href="#products">सामानहरू हेर्नुहोस् <span>→</span></a>
+  </div>
+  <div class="hero-art">
+    <div class="art-circle"><span>QUALITY</span><b>✓</b><span>TRUST</span></div>
+    <div class="art-note">EVERYDAY ESSENTIALS</div>
+  </div>
+</section>
+<main>
+  <section class="toolbar" id="products">
+    <div><span class="eyebrow">OUR COLLECTION</span><h2>हाम्रा सामानहरू</h2></div>
+    <input id="search" type="search" placeholder="सामान खोज्नुहोस्...">
+  </section>
+  <nav class="categories" id="categories">
+    <button class="active" data-category="सबै">सबै सामान</button>
+    <button data-category="किराना">किराना</button>
+    <button data-category="खाद्यान्न">खाद्यान्न</button>
+    <button data-category="स्न्याक्स">स्न्याक्स</button>
+    <button data-category="कस्मेटिक">कस्मेटिक</button>
+    <button data-category="व्यक्तिगत हेरचाह">व्यक्तिगत हेरचाह</button>
+  </nav>
+  <div class="product-grid" id="productGrid"></div>
+  <div class="empty hidden" id="empty">यो खोजसँग मिल्ने सामान भेटिएन।</div>
+  <section class="contact-strip">
+    <div><span class="eyebrow">VISIT / CONTACT US</span><h2>हामी तपाईंको सेवामा छौँ।</h2></div>
+    <div class="contact-details"><a href="tel:9740846706">☎ 9740846706</a><a href="mailto:Ubasannt4217@gmail.com">✉ Ubasannt4217@gmail.com</a></div>
+  </section>
+</main>
+<footer><span>© <span id="year"></span> MAIDEB TRADERS AND SUPPLIERS</span><span>KIRANA & COSMETICS</span></footer>
+
+<div class="modal hidden" id="loginModal">
+ <div class="modal-card">
+  <button class="close" data-close="loginModal">×</button>
+  <span class="eyebrow">PRIVATE ACCESS</span><h2>Admin Login</h2>
+  <p class="muted">सामान र मूल्य व्यवस्थापन गर्न लगइन गर्नुहोस्।</p>
+  <form id="loginForm"><label>पासवर्ड<input id="password" type="password" required placeholder="Admin password"></label><button class="primary" type="submit">लगइन गर्नुहोस्</button><p class="error" id="loginError"></p></form>
+ </div>
+</div>
+<div class="modal hidden" id="adminModal">
+ <div class="modal-card admin-card">
+  <button class="close" data-close="adminModal">×</button>
+  <div class="admin-heading"><div><span class="eyebrow">STORE CONTROL</span><h2>Admin Dashboard</h2></div><button class="logout" id="logout">Logout</button></div>
+  <div class="admin-stats"><div><b id="totalCount">0</b><span>कुल सामान</span></div><div><b id="offerCount">0</b><span>अफरमा</span></div></div>
+  <form id="productForm" class="product-form">
+   <h3 id="formTitle">नयाँ सामान थप्नुहोस्</h3>
+   <input type="hidden" id="editId">
+   <div class="form-grid">
+    <label>सामानको नाम<input id="pName" required placeholder="जस्तै: चामल"></label>
+    <label>Category<select id="pCategory"><option>किराना</option><option>खाद्यान्न</option><option>स्न्याक्स</option><option>कस्मेटिक</option><option>व्यक्तिगत हेरचाह</option></select></label>
+    <label>मूल्य (रु.)<input id="pPrice" type="number" min="0" step="0.01" required></label>
+    <label>अफर मूल्य (वैकल्पिक)<input id="pOffer" type="number" min="0" step="0.01" placeholder="अफर नभए खाली"></label>
+    <label class="full">फोटो URL<input id="pImage" type="url" placeholder="https://..."></label>
+    <label class="full">विवरण<input id="pDescription" placeholder="सामानको छोटो विवरण"></label>
+   </div>
+   <div class="form-actions"><button class="primary" type="submit" id="saveProduct">सामान सेभ गर्नुहोस्</button><button class="secondary" type="button" id="cancelEdit">रद्द गर्नुहोस्</button></div>
+  </form>
+  <h3 class="inventory-title">सामान व्यवस्थापन</h3>
+  <div class="inventory" id="inventory"></div>
+  <p class="notice">नोट: यो प्रारम्भिक डेमोमा विवरण यही ब्राउजरको Local Storage मा सेभ हुन्छ। सार्वजनिक वेबसाइटमा सबै ग्राहकले एउटै अपडेट देख्ने र Admin सुरक्षित राख्ने सुविधाका लागि Server Database/Auth जडान आवश्यक छ।</p>
+ </div>
+</div>
+<script src="app.js"></script>
+</body></html>
