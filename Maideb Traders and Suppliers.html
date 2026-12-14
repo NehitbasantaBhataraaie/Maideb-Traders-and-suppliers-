@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maideb Traders and Suppliers - Kirana & Cosmetics</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Noto Sans Devanagari -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background-color: #f4f7f5;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
+        }
+        .green-premium {
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(6, 78, 59, 0.15);
+            border-color: #10b981;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #059669;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #047857;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-20 md:pb-0 flex flex-col min-h-screen">
+
+    <!-- Custom Notification Toast -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-white shadow-md sticky top-0 z-40 border-b-2 border-amber-400">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5">
+            <div class="flex flex-wrap justify-between items-center gap-3">
+                
+                <!-- Left Side: Brand Logo (Green Background) & Title -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <!-- Green Background Circle with Golden SVG Emblem -->
+                    <div class="w-13 h-13 sm:w-16 sm:h-16 rounded-full bg-emerald-900 border-2 border-amber-400 flex items-center justify-center shadow-md shrink-0 p-1.5">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <defs>
+                                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fde047" />
+                                    <stop offset="50%" stop-color="#eab308" />
+                                    <stop offset="100%" stop-color="#ca8a04" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Outer Circle -->
+                            <circle cx="50" cy="50" r="46" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="41" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-opacity="0.5"/>
+                            <!-- Infinity / Star Top -->
+                            <path d="M35 28 C30 28, 30 36, 38 36 C44 36, 56 28, 62 28 C70 28, 70 36, 62 36 C56 36, 44 28, 35 28 Z" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                            <circle cx="50" cy="18" r="3.5" fill="#fde047"/>
+                            <!-- Sacred Geometry / Lotus Center -->
+                            <circle cx="50" cy="55" r="14" fill="none" stroke="url(#goldGrad)" stroke-width="1.8"/>
+                            <circle cx="43" cy="55" r="14" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+                            <circle cx="57" cy="55" r="14" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+                            <path d="M50 38 Q56 48 50 55 Q44 48 50 38 Z" fill="#fde047"/>
+                            <!-- Wheat / Leaves -->
+                            <path d="M22 72 Q15 50 28 32" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M78 72 Q85 50 72 32" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Bottom Ribbon -->
+                            <path d="M20 78 Q50 88 80 78 L76 86 Q50 95 24 86 Z" fill="url(#goldGrad)"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-emerald-950 leading-tight">
+                            MAIDEB <span class="text-amber-600">TRADERS</span>
+                        </h1>
+                        <p class="text-[10px] sm:text-xs font-bold text-emerald-800 tracking-wider uppercase">
+                            And Suppliers • Kirana, Cosmetics & Stationery
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Side: Owner Name Badge (Green BG + Golden Text) + Admin & Cart -->
+                <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+                    
+                    <!-- Owner Name Highlight Box -->
+                    <div class="bg-emerald-900 border border-amber-400/80 px-3 py-1.5 rounded-xl shadow-sm text-right hidden md:block">
+                        <span class="block text-[9px] uppercase tracking-widest text-emerald-200 font-medium">Proprietor / Owner</span>
+                        <span class="text-xs sm:text-sm font-bold text-amber-400 tracking-wide">
+                            <i class="fa-solid fa-crown text-[11px] mr-1"></i>Ehitbasanta Bhataraaie
+                        </span>
+                    </div>
+
+                    <!-- Admin Login / Panel Button -->
+                    <button id="admin-btn" onclick="openAdminModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-amber-100 text-slate-800 border border-slate-300 transition">
+                        <i class="fa-solid fa-user-shield text-emerald-800"></i>
+                        <span class="hidden sm:inline" id="admin-btn-text">एडमिन</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="toggleCartDrawer()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-800 hover:bg-emerald-900 text-white shadow-md transition">
+                        <i class="fa-solid fa-cart-shopping text-amber-300"></i>
+                        <span class="hidden sm:inline">अर्डर सूची</span>
+                        <span id="cart-badge" class="bg-amber-400 text-emerald-950 font-extrabold text-xs px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile View Owner Name Bar (Green BG + Golden Text) -->
+            <div class="mt-2 md:hidden bg-emerald-900 border border-amber-400/60 px-3 py-1 rounded-lg flex items-center justify-between">
+                <span class="text-[10px] text-emerald-200 uppercase tracking-wider">Owner:</span>
+                <span class="text-xs font-bold text-amber-400">
+                    <i class="fa-solid fa-crown text-[10px] mr-1"></i>Ehitbasanta Bhataraaie
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Attractive Hero Banner -->
+    <section class="green-premium text-white py-8 sm:py-12 px-4 relative overflow-hidden border-b-4 border-amber-400">
+        <!-- Decorative Background Circles -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
+            <div class="text-center lg:text-left max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-bold px-3.5 py-1 rounded-full mb-3">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span>तपाईंको आफ्नै विश्वसनीय होलसेल तथा खुद्रा पसल</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold mb-3 leading-tight">
+                    किराना, कस्मेटिक्स र <span class="text-amber-400">स्टेशनरी</span> सामानहरूको सम्पूर्ण संसार!
+                </h2>
+                <p class="text-emerald-100 text-sm sm:text-base mb-6 leading-relaxed">
+                    घरको भान्सादेखि अफिस र स्कुलसम्म चाहिने सम्पूर्ण गुणस्तरीय सामानहरू सुपथ मूल्यमा उपलब्ध छन्। सामान छान्नुहोस् र एक क्लिकमै सिधै व्हाट्सएपमा अर्डर पठाउनुहोस्।
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-3 text-xs sm:text-sm font-medium">
+                    <div class="flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl">
+                        <i class="fa-solid fa-bowl-rice text-amber-400"></i>
+                        <span>ताजा किराना</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl">
+                        <i class="fa-solid fa-wand-magic-sparkles text-pink-300"></i>
+                        <span>ब्रान्डेड कस्मेटिक्स</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl">
+                        <i class="fa-solid fa-pen-ruler text-sky-300"></i>
+                        <span>सम्पूर्ण स्टेशनरी</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick WhatsApp Contact Card -->
+            <div class="bg-emerald-950/80 backdrop-blur-md border-2 border-amber-400/60 p-6 rounded-2xl w-full sm:w-96 text-center shadow-2xl shrink-0">
+                <div class="w-12 h-12 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto mb-2 text-2xl border border-green-400/40">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <p class="text-xs text-amber-300 font-semibold uppercase tracking-wider mb-1">सिधै अर्डर तथा सोधपुछको लागि</p>
+                <p class="text-2xl font-extrabold text-white mb-1 tracking-wide" id="display-whatsapp-number">+977 9740846706</p>
+                <p class="text-xs text-emerald-300 mb-4">सञ्चालक: Ehitbasanta Bhataraaie</p>
+                <button onclick="chatDirectWhatsApp()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-5 rounded-xl flex items-center justify-center gap-2 shadow-lg transition transform hover:scale-[1.02]">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>व्हाट्सएपमा सिधै कुरा गर्नुहोस्</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content: Search, Filter & Product Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+        
+        <!-- Search and Category Filter Bar -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-6 flex flex-col md:flex-row gap-4 justify-between items-center">
+            <!-- Search Input -->
+            <div class="relative w-full md:w-80">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-700"></i>
+                <input type="text" id="search-input" oninput="filterProducts()" placeholder="सामानको नाम खोज्नुहोस् (उदा: चामल, कपी, क्रिम)..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
+            </div>
+
+            <!-- Category Tabs (All, Kirana, Cosmetics, Stationery) -->
+            <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0" id="category-tabs">
+                <button onclick="setCategory('All', this)" class="cat-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-800 text-white shadow-sm transition shrink-0">
+                    सबै सामान (<span id="count-all">0</span>)
+                </button>
+                <button onclick="setCategory('Kirana', this)" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-amber-100 hover:text-amber-900 transition shrink-0">
+                    <i class="fa-solid fa-basket-shopping mr-1 text-amber-600"></i> किराना (<span id="count-kirana">0</span>)
+                </button>
+                <button onclick="setCategory('Cosmetics', this)" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-pink-100 hover:text-pink-900 transition shrink-0">
+                    <i class="fa-solid fa-sparkles mr-1 text-pink-600"></i> कस्मेटिक्स (<span id="count-cosmetics">0</span>)
+                </button>
+                <button onclick="setCategory('Stationery', this)" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-sky-100 hover:text-sky-900 transition shrink-0">
+                    <i class="fa-solid fa-pen-nib mr-1 text-sky-600"></i> स्टेशनरी (<span id="count-stationery">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="text-center py-16">
+            <i class="fa-solid fa-circle-notch fa-spin text-4xl text-emerald-700 mb-3"></i>
+            <p class="text-slate-600 font-medium">सामानहरूको सूची लोड हुँदैछ...</p>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 hidden">
+            <!-- Product cards will be dynamically inserted here -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+            <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-3"></i>
+            <h3 class="text-lg font-semibold text-slate-700">कुनै सामान भेटिएन</h3>
+            <p class="text-sm text-slate-500">अर्को नाम लेखेर खोज्नुहोस् वा क्याटेगोरी परिवर्तन गर्नुहोस्।</p>
+        </div>
+    </main>
+
+    <!-- ==================== YELLOW FOOTER WITH GREEN TEXT (AS REQUESTED) ==================== -->
+    <footer class="bg-amber-400 text-emerald-950 border-t-4 border-emerald-900 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center text-center md:text-left">
+                
+                <!-- Brand Info -->
+                <div>
+                    <h3 class="text-xl font-extrabold text-emerald-950 tracking-tight">
+                        MAIDEB TRADERS AND SUPPLIERS
+                    </h3>
+                    <p class="text-sm font-bold text-emerald-900 mt-1">
+                        किराना, कस्मेटिक्स तथा स्टेशनरी सामानको भरपर्दो केन्द्र
+                    </p>
+                    <p class="text-xs font-semibold text-emerald-900/80 mt-2">
+                        प्रोप्राइटर: <span class="font-extrabold underline">Ehitbasanta Bhataraaie</span>
+                    </p>
+                </div>
+
+                <!-- Contact Info (Phone & Email in Green Text on Yellow Background) -->
+                <div class="bg-amber-300/80 border-2 border-emerald-900/20 rounded-2xl p-4 space-y-2 shadow-sm">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">
+                        सम्पर्क र जानकारीको लागि
+                    </p>
+                    <div class="flex items-center justify-center md:justify-start gap-2 text-base font-extrabold text-emerald-950">
+                        <i class="fa-solid fa-phone-volume text-emerald-900"></i>
+                        <a href="tel:+9779740846706" class="hover:underline">+977 9740846706</a>
+                    </div>
+                    <div class="flex items-center justify-center md:justify-start gap-2 text-sm font-extrabold text-emerald-950 break-all">
+                        <i class="fa-solid fa-envelope text-emerald-900"></i>
+                        <a href="mailto:Ubasannt4217@gmail.com" class="hover:underline">Ubasannt4217@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- Direct WhatsApp Action -->
+                <div class="flex flex-col items-center md:items-end justify-center gap-2">
+                    <span class="text-xs font-bold text-emerald-950">छिटो अर्डर गर्न चाहनुहुन्छ?</span>
+                    <button onclick="chatDirectWhatsApp()" class="bg-emerald-900 hover:bg-emerald-950 text-amber-300 font-bold px-5 py-3 rounded-xl shadow-md flex items-center gap-2 transition">
+                        <i class="fa-brands fa-whatsapp text-xl text-green-400"></i>
+                        <span>WhatsApp: 9740846706</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="border-t border-emerald-900/20 mt-6 pt-4 text-center text-xs font-bold text-emerald-950">
+                © 2026 Maideb Traders and Suppliers • All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Bottom Cart Bar for Mobile -->
+    <div id="mobile-cart-bar" class="fixed bottom-0 left-0 right-0 bg-emerald-950 text-white border-t-2 border-amber-400 p-3 shadow-2xl md:hidden z-30 hidden">
+        <div class="flex items-center justify-between gap-3">
+            <div>
+                <p class="text-xs text-emerald-200">छानिएको सामान: <span id="mobile-cart-count" class="font-bold text-amber-400">0</span></p>
+                <p class="text-base font-extrabold text-white">जम्मा: रु. <span id="mobile-cart-total" class="text-amber-400">0</span></p>
+            </div>
+            <button onclick="toggleCartDrawer()" class="bg-amber-400 hover:bg-amber-500 text-emerald-950 font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 shadow">
+                <span>अर्डर पठाउनुहोस्</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== CART DRAWER MODAL ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl animate-slide-left">
+            <!-- Cart Header -->
+            <div class="p-4 bg-emerald-900 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping text-amber-400"></i>
+                    <h3 class="font-bold text-lg">तपाईंको अर्डर सूची</h3>
+                </div>
+                <button onclick="toggleCartDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Cart items injected here -->
+            </div>
+
+            <!-- Customer Details & Checkout -->
+            <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
+                <div class="space-y-2">
+                    <input type="text" id="cust-name" placeholder="तपाईंको नाम (ऐच्छिक)" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600">
+                    <input type="text" id="cust-address" placeholder="ठेगाना / पसलको नाम (ऐच्छिक)" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600">
+                </div>
+
+                <div class="flex justify-between items-center py-2 border-t border-slate-200">
+                    <span class="font-semibold text-slate-700">कुल जम्मा रकम:</span>
+                    <span class="text-xl font-bold text-emerald-800">रु. <span id="cart-total-amount">0</span></span>
+                </div>
+
+                <button onclick="sendOrderToWhatsApp()" class="w-full py-3.5 px-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-base transition">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>व्हाट्सएपमा अर्डर पठाउनुहोस्</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN LOGIN & DASHBOARD MODAL ==================== -->
+    <div id="admin-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="p-4 bg-slate-900 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                    <h3 class="font-bold text-lg">एडमिन व्यवस्थापन (Admin Panel)</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 1. LOGIN VIEW -->
+            <div id="admin-login-view" class="p-6 sm:p-8 max-w-md mx-auto w-full my-auto">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800">एडमिन पासवर्ड राख्नुहोस्</h4>
+                    <p class="text-xs text-slate-500 mt-1">सामानको रेट परिवर्तन गर्न र नयाँ सामान थप्न लगइन गर्नुहोस्। (सुरुवाती पासवर्ड: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-700">admin123</code>)</p>
+                </div>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">पासवर्ड (Password)</label>
+                        <input type="password" id="admin-password-input" required placeholder="पासवर्ड टाइप गर्नुहोस्..." 
+                            class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-xl shadow transition">
+                        लगइन गर्नुहोस्
+                    </button>
+                </form>
+            </div>
+
+            <!-- 2. DASHBOARD VIEW (Hidden until logged in) -->
+            <div id="admin-dashboard-view" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+                
+                <!-- Admin Top Tabs -->
+                <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3 justify-between items-center">
+                    <div class="flex gap-2">
+                        <button onclick="switchAdminTab('products')" id="tab-products" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-800 text-white">
+                            सामान र रेट व्यवस्थापन
+                        </button>
+                        <button onclick="switchAdminTab('settings')" id="tab-settings" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            व्हाट्सएप र पासवर्ड सेटिङ
+                        </button>
+                    </div>
+                    <button onclick="logoutAdmin()" class="text-xs text-red-600 hover:underline font-semibold px-2 py-1">
+                        <i class="fa-solid fa-right-from-bracket"></i> लगआउट
+                    </button>
+                </div>
+
+                <!-- TAB A: PRODUCTS MANAGEMENT -->
+                <div id="admin-tab-products" class="space-y-6">
+                    <!-- Add / Edit Product Form -->
+                    <div class="bg-emerald-50/70 border border-emerald-200 p-4 rounded-2xl">
+                        <h4 class="font-bold text-emerald-950 text-sm mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-plus-circle text-emerald-700"></i>
+                            <span id="form-title">नयाँ सामान थप्नुहोस्</span>
+                        </h4>
+                        <form id="product-form" onsubmit="saveProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <input type="hidden" id="edit-product-id">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">सामानको नाम *</label>
+                                <input type="text" id="prod-name" required placeholder="उदा: जिरा मसिनो चामल" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">क्याटेगोरी *</label>
+                                <select id="prod-category" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                                    <option value="Kirana">किराना (Kirana)</option>
+                                    <option value="Cosmetics">कस्मेटिक्स (Cosmetics)</option>
+                                    <option value="Stationery">स्टेशनरी (Stationery)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">रेट (रु.) *</label>
+                                <input type="number" id="prod-price" required min="1" step="any" placeholder="उदा: 2250" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">एकाइ (Unit) *</label>
+                                <input type="text" id="prod-unit" required placeholder="उदा: प्रति बोरा / केजी / पिस" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-4 flex justify-end gap-2 mt-1">
+                                <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden px-4 py-2 text-xs font-semibold bg-slate-200 text-slate-700 rounded-xl">
+                                    रद्द गर्नुहोस्
+                                </button>
+                                <button type="submit" class="px-5 py-2 text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl shadow">
+                                    <i class="fa-solid fa-save mr-1"></i> सेभ गर्नुहोस्
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Existing Products Table -->
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm mb-2">हाल उपलब्ध सामानहरूको सूची (रेट तुरुन्तै अपडेट गर्नुहोस्)</h4>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                        <th class="p-3">सामानको नाम</th>
+                                        <th class="p-3">क्याटेगोरी</th>
+                                        <th class="p-3">रेट (रु.)</th>
+                                        <th class="p-3">एकाइ</th>
+                                        <th class="p-3 text-right">कार्य</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-products-list" class="divide-y divide-slate-200">
+                                    <!-- Admin rows injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB B: SETTINGS (WhatsApp & Password) -->
+                <div id="admin-tab-settings" class="hidden space-y-6 max-w-lg">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                        <h4 class="font-bold text-slate-800 text-base">व्यापार सेटिङहरू</h4>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">अर्डर प्राप्त गर्ने व्हाट्सएप नम्बर (Country Code सहित)</label>
+                            <input type="text" id="setting-whatsapp" placeholder="9779740846706" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl">
+                            <p class="text-[11px] text-slate-500 mt-1">नोट: नेपालको लागि अगाडि 977 राखेर नम्बर लेख्नुहोस् (उदाहरण: 9779740846706)।</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">नयाँ एडमिन पासवर्ड सेट गर्नुहोस्</label>
+                            <input type="text" id="setting-password" placeholder="नयाँ पासवर्ड लेख्नुहोस्" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl">
+                        </div>
+
+                        <button onclick="saveAdminSettings()" class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold rounded-xl shadow">
+                            सेटिङ सेभ गर्नुहोस्
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK & Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Environment Config
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'maideb-traders-v2';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+
+        // App State
+        let products = [];
+        let cart = [];
+        let selectedCategory = 'All';
+        let isAdminLoggedIn = false;
+
+        // Default Settings (Linked to Ehitbasanta Bhataraaie's WhatsApp)
+        let storeSettings = {
+            whatsappNumber: '9779740846706',
+            adminPassword: 'admin123'
+        };
+
+        // Extensive Starter Products (Kirana, Cosmetics & Stationery - No Duplicates)
+        const starterProducts = [
+            // --- KIRANA (किराना सामानहरू) ---
+            { name: "जिरा मसिनो चामल (Jeera Masino Rice)", category: "Kirana", price: 2350, unit: "प्रति बोरा (25kg)" },
+            { name: "सोना मन्सुली चामल (Sona Mansuli Rice)", category: "Kirana", price: 1850, unit: "प्रति बोरा (25kg)" },
+            { name: "बासमती चामल (Long Grain Basmati)", category: "Kirana", price: 160, unit: "प्रति केजी" },
+            { name: "सनफ्लावर खाने तेल (Sunflower Oil)", category: "Kirana", price: 245, unit: "प्रति लिटर" },
+            { name: "तोरीको शुद्ध तेल (Mustard Oil)", category: "Kirana", price: 290, unit: "प्रति लिटर" },
+            { name: "मुसुरो दाल (Red Lentils)", category: "Kirana", price: 165, unit: "प्रति केजी" },
+            { name: "रहर दाल (Toor Dal)", category: "Kirana", price: 210, unit: "प्रति केजी" },
+            { name: "मासको दाल (Black Gram Dal)", category: "Kirana", price: 195, unit: "प्रति केजी" },
+            { name: "चना दाल (Chana Dal)", category: "Kirana", price: 145, unit: "प्रति केजी" },
+            { name: "आयो नुन (Iodized Salt)", category: "Kirana", price: 28, unit: "प्रति प्याकेट" },
+            { name: "चिनी (White Sugar)", category: "Kirana", price: 105, unit: "प्रति केजी" },
+            { name: "चियापत्ती (CTC Assam Tea)", category: "Kirana", price: 480, unit: "प्रति केजी" },
+            { name: "गहुँको पिठो / आटा (Wheat Flour)", category: "Kirana", price: 360, unit: "प्रति प्याकेट (5kg)" },
+            { name: "बेसन (Gram Flour)", category: "Kirana", price: 150, unit: "प्रति केजी" },
+            { name: "चिउरा (Beaten Rice)", category: "Kirana", price: 95, unit: "प्रति केजी" },
+            { name: "जिरा धनियाँ पाउडर (Mixed Masala)", category: "Kirana", price: 120, unit: "प्रति प्याकेट (200g)" },
+            { name: "बेसार पाउडर (Turmeric Powder)", category: "Kirana", price: 90, unit: "प्रति प्याकेट (200g)" },
+            { name: "वाइवाइ चाउचाउ (Wai Wai Noodles)", category: "Kirana", price: 560, unit: "प्रति कार्टुन (30 पिस)" },
+            { name: "कपडा धुने सरफ (Detergent Powder)", category: "Kirana", price: 185, unit: "प्रति प्याकेट (1kg)" },
+            { name: "भाँडा माझ्ने साबुन (Dishwash Bar)", category: "Kirana", price: 35, unit: "प्रति पिस" },
+
+            // --- COSMETICS (कस्मेटिक्स सामानहरू) ---
+            { name: "हर्बल फेस वास (Neem & Aloe Face Wash)", category: "Cosmetics", price: 320, unit: "प्रति ट्युब (100ml)" },
+            { name: "मोइस्चराइजिङ क्रिम (Soft Moisturizing Cream)", category: "Cosmetics", price: 280, unit: "प्रति बट्टा" },
+            { name: "सनस्क्रिन लोसन (UV Protection SPF 50)", category: "Cosmetics", price: 450, unit: "प्रति पिस" },
+            { name: "हर्बल स्याम्पु (Anti-Dandruff Shampoo)", category: "Cosmetics", price: 390, unit: "प्रति बोतल (200ml)" },
+            { name: "हेयर कन्डिसनर (Silky Hair Conditioner)", category: "Cosmetics", price: 360, unit: "प्रति बोतल (180ml)" },
+            { name: "नरिवलको कपाल तेल (Pure Coconut Hair Oil)", category: "Cosmetics", price: 210, unit: "प्रति बोतल (200ml)" },
+            { name: "बडी लोसन (Cocoa Butter Body Lotion)", category: "Cosmetics", price: 340, unit: "प्रति बोतल (250ml)" },
+            { name: "नुहाउने साबुन (Glycerin Beauty Soap)", category: "Cosmetics", price: 65, unit: "प्रति पिस" },
+            { name: "रोज वाटर / गुलाब जल (Pure Rose Water)", category: "Cosmetics", price: 110, unit: "प्रति बोतल (120ml)" },
+            { name: "लिप बाम (Strawberry Lip Care)", category: "Cosmetics", price: 120, unit: "प्रति पिस" },
+            { name: "टाल्कम पाउडर (Cooling Talcum Powder)", category: "Cosmetics", price: 195, unit: "प्रति बट्टा (200g)" },
+            { name: "बडी स्प्रे / पर्फ्युम (Long Lasting Deo)", category: "Cosmetics", price: 350, unit: "प्रति बोतल (150ml)" },
+            { name: "नेल पोलिस रिमुभर (Nail Polish Remover)", category: "Cosmetics", price: 95, unit: "प्रति बोतल" },
+            { name: "काजल पेन्सिल (Waterproof Eye Kajal)", category: "Cosmetics", price: 180, unit: "प्रति पिस" },
+
+            // --- STATIONERY (स्टेशनरी सामानहरू) ---
+            { name: "लामो रजिस्टर कपी (A4 Spiral Notebook)", category: "Stationery", price: 140, unit: "प्रति पिस (200 पेज)" },
+            { name: "स्कुल अभ्यास कपी (Classmate Copy)", category: "Stationery", price: 65, unit: "प्रति पिस (120 पेज)" },
+            { name: "बल पेन प्याक (Blue/Black Gel & Ball Pen)", category: "Stationery", price: 120, unit: "प्रति बक्स (10 पिस)" },
+            { name: "एचबी पेन्सिल बक्स (HB Wooden Pencils)", category: "Stationery", price: 90, unit: "प्रति बक्स (10 पिस)" },
+            { name: "ज्योमेट्री बक्स (Complete Geometry Set)", category: "Stationery", price: 180, unit: "प्रति सेट" },
+            { name: "इरेजर र सार्पनर सेट (Eraser & Sharpener)", category: "Stationery", price: 25, unit: "प्रति सेट" },
+            { name: "१२ रङको पेन्सिल कलर (12 Color Pencils)", category: "Stationery", price: 150, unit: "प्रति प्याक" },
+            { name: "वाटर कलर सेट (12 Shades Water Color)", category: "Stationery", price: 165, unit: "प्रति सेट" },
+            { name: "व्हाइटबोर्ड मार्कर (Refillable Marker Pen)", category: "Stationery", price: 45, unit: "प्रति पिस" },
+            { name: "हाइलाइटर पेन सेट (Neon Highlighter 4 Colors)", category: "Stationery", price: 140, unit: "प्रति प्याक" },
+            { name: "ए४ फोटोकपी पेपर (A4 Printing Paper 75 GSM)", category: "Stationery", price: 680, unit: "प्रति रिम (500 पाना)" },
+            { name: "अफिस डकुमेन्ट फाइल (Plastic Button File)", category: "Stationery", price: 40, unit: "प्रति पिस" },
+            { name: "स्ट्यापलर र पिन (Mini Stapler with Pins)", category: "Stationery", price: 110, unit: "प्रति सेट" },
+            { name: "ग्लु स्टिक (Non-Toxic Glue Stick)", category: "Stationery", price: 45, unit: "प्रति पिस" },
+            { name: "स्टिल स्केल (12 Inch Stainless Ruler)", category: "Stationery", price: 50, unit: "प्रति पिस" }
+        ];
+
+        // Toast Notification Helper
+        window.showToast = function(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-red-600' : (type === 'info' ? 'bg-slate-800' : 'bg-emerald-700');
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        // Initialize Firebase & Real-time Listeners
+        async function initApp() {
+            if (!firebaseConfig) {
+                // Fallback if no firebase config
+                products = starterProducts.map((p, idx) => ({ id: 'local_' + idx, ...p }));
+                renderProducts();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Rule 3: Auth before queries
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+
+                if (!currentUser) return;
+
+                // Rule 1: Strict Public Paths so all customers see Admin updates
+                const productsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+                const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'storeConfig');
+
+                // Listen to Store Settings (WhatsApp & Password)
+                onSnapshot(settingsDocRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        storeSettings = { ...storeSettings, ...docSnap.data() };
+                    } else {
+                        // Initialize default settings in cloud
+                        setDoc(settingsDocRef, storeSettings).catch(console.error);
+                    }
+                    updateWhatsAppDisplay();
+                }, (error) => {
+                    console.error("Settings sync error:", error);
+                });
+
+                // Listen to Products Collection
+                let initializedSeed = false;
+                onSnapshot(productsColRef, async (snapshot) => {
+                    if (snapshot.empty && !initializedSeed) {
+                        initializedSeed = true;
+                        for (const item of starterProducts) {
+                            await addDoc(productsColRef, item);
+                        }
+                        return;
+                    }
+
+                    products = [];
+                    snapshot.forEach((doc) => {
+                        products.push({ id: doc.id, ...doc.data() });
+                    });
+
+                    // Sort alphabetically in memory (Rule 2: No orderBy in query)
+                    products.sort((a, b) => a.name.localeCompare(b.name));
+
+                    document.getElementById('loading-state').classList.add('hidden');
+                    renderProducts();
+                    if (isAdminLoggedIn) {
+                        renderAdminProducts();
+                    }
+                }, (error) => {
+                    console.error("Products sync error:", error);
+                    document.getElementById('loading-state').classList.add('hidden');
+                    showToast("डाटा लोड गर्न समस्या भयो", "error");
+                });
+
+            } catch (err) {
+                console.error("Initialization failed:", err);
+            }
+        }
+
+        function updateWhatsAppDisplay() {
+            const num = storeSettings.whatsappNumber || '9779740846706';
+            const cleanNum = num.replace(/^\+/, '');
+            document.getElementById('display-whatsapp-number').textContent = '+977 ' + cleanNum.replace(/^977/, '');
+            document.getElementById('setting-whatsapp').value = num;
+            document.getElementById('setting-password').value = storeSettings.adminPassword;
+        }
+
+        // Update Category Counts on Tabs
+        function updateCategoryCounts() {
+            document.getElementById('count-all').textContent = products.length;
+            document.getElementById('count-kirana').textContent = products.filter(p => p.category === 'Kirana').length;
+            document.getElementById('count-cosmetics').textContent = products.filter(p => p.category === 'Cosmetics').length;
+            document.getElementById('count-stationery').textContent = products.filter(p => p.category === 'Stationery').length;
+        }
+
+        // ==================== CUSTOMER STOREFRONT LOGIC ====================
+
+        window.setCategory = function(cat, btnElement) {
+            selectedCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-800', 'text-white', 'font-bold', 'shadow-sm');
+                btn.classList.add('bg-slate-100', 'text-slate-700', 'font-semibold');
+            });
+            if (btnElement) {
+                btnElement.classList.remove('bg-slate-100', 'text-slate-700', 'font-semibold');
+                btnElement.classList.add('bg-emerald-800', 'text-white', 'font-bold', 'shadow-sm');
+            }
+            filterProducts();
+        };
+
+        window.filterProducts = function() {
+            renderProducts();
+        };
+
+        function renderProducts() {
+            updateCategoryCounts();
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const queryText = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = products.filter(p => {
+                const matchesCat = selectedCategory === 'All' || p.category === selectedCategory;
+                const matchesSearch = p.name.toLowerCase().includes(queryText);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const inCart = cart.find(c => c.id === product.id);
+                const qty = inCart ? inCart.qty : 0;
+                
+                let badgeStyle = 'bg-amber-100 text-amber-900 border border-amber-200';
+                let badgeLabel = 'किराना';
+                let iconHtml = '<i class="fa-solid fa-basket-shopping mr-1"></i>';
+
+                if (product.category === 'Cosmetics') {
+                    badgeStyle = 'bg-pink-100 text-pink-900 border border-pink-200';
+                    badgeLabel = 'कस्मेटिक्स';
+                    iconHtml = '<i class="fa-solid fa-sparkles mr-1"></i>';
+                } else if (product.category === 'Stationery') {
+                    badgeStyle = 'bg-sky-100 text-sky-900 border border-sky-200';
+                    badgeLabel = 'स्टेशनरी';
+                    iconHtml = '<i class="fa-solid fa-pen-nib mr-1"></i>';
+                }
+
+                return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start gap-2 mb-2.5">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeStyle}">
+                                ${iconHtml}${badgeLabel}
+                            </span>
+                            <span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-medium">${product.unit}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-base mb-1 leading-snug">${product.name}</h3>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold block">खुद्रा / होलसेल रेट</span>
+                            <span class="text-lg font-extrabold text-emerald-800">रु. ${Number(product.price).toLocaleString()}</span>
+                        </div>
+
+                        ${qty === 0 ? `
+                            <button onclick="addToCart('${product.id}')" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-cart-plus text-amber-300"></i>
+                                <span>थप्नुहोस्</span>
+                            </button>
+                        ` : `
+                            <div class="flex items-center bg-emerald-50 border-2 border-emerald-600 rounded-xl overflow-hidden">
+                                <button onclick="updateCartQty('${product.id}', -1)" class="px-3 py-1 text-emerald-900 hover:bg-emerald-200 font-extrabold">-</button>
+                                <span class="px-2.5 text-sm font-extrabold text-emerald-950">${qty}</span>
+                                <button onclick="updateCartQty('${product.id}', 1)" class="px-3 py-1 text-emerald-900 hover:bg-emerald-200 font-extrabold">+</button>
+                            </div>
+                        `}
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== CART & WHATSAPP ORDER LOGIC ====================
+
+        window.addToCart = function(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const existing = cart.find(c => c.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...prod, qty: 1 });
+            }
+            updateCartUI();
+            renderProducts();
+            showToast(`"${prod.name}" अर्डर सूचीमा थपियो`);
+        };
+
+        window.updateCartQty = function(productId, delta) {
+            const idx = cart.findIndex(c => c.id === productId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+            renderProducts();
+        };
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('mobile-cart-count').textContent = totalItems;
+            document.getElementById('mobile-cart-total').textContent = totalAmount.toLocaleString();
+            document.getElementById('cart-total-amount').textContent = totalAmount.toLocaleString();
+
+            const mobileBar = document.getElementById('mobile-cart-bar');
+            if (totalItems > 0) {
+                mobileBar.classList.remove('hidden');
+            } else {
+                mobileBar.classList.add('hidden');
+            }
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <i class="fa-solid fa-cart-arrow-down text-4xl mb-3 text-slate-300"></i>
+                        <p class="text-sm font-medium">तपाईंको अर्डर सूची खाली छ।</p>
+                        <p class="text-xs mt-1">सामान छान्नको लागि "थप्नुहोस्" बटन थिच्नुहोस्।</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="flex-1">
+                        <h5 class="font-semibold text-sm text-slate-800">${item.name}</h5>
+                        <p class="text-xs text-slate-500">रु. ${item.price} × ${item.qty} (${item.unit})</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center bg-slate-100 rounded-lg">
+                            <button onclick="updateCartQty('${item.id}', -1)" class="px-2.5 py-1 text-slate-700 font-bold">-</button>
+                            <span class="px-2 text-xs font-bold">${item.qty}</span>
+                            <button onclick="updateCartQty('${item.id}', 1)" class="px-2.5 py-1 text-slate-700 font-bold">+</button>
+                        </div>
+                        <span class="font-bold text-sm text-emerald-800 w-16 text-right">रु. ${(item.price * item.qty).toLocaleString()}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.toggleCartDrawer = function() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+            updateCartUI();
+        };
+
+        window.sendOrderToWhatsApp = function() {
+            if (cart.length === 0) {
+                showToast("कृपया पहिले सामान छान्नुहोस्!", "error");
+                return;
+            }
+
+            const custName = document.getElementById('cust-name').value.trim();
+            const custAddress = document.getElementById('cust-address').value.trim();
+            const phone = storeSettings.whatsappNumber.replace(/[^0-9]/g, '');
+
+            let message = `*नमस्ते Maideb Traders and Suppliers!* 🙏\n`;
+            message += `म तलका सामानहरू अर्डर गर्न चाहन्छु:\n\n`;
+
+            let grandTotal = 0;
+            cart.forEach((item, index) => {
+                const subTotal = item.price * item.qty;
+                grandTotal += subTotal;
+                message += `${index + 1}. *${item.name}*\n`;
+                message += `   परिमाण: ${item.qty} (${item.unit}) × रु. ${item.price} = *रु. ${subTotal.toLocaleString()}*\n`;
+            });
+
+            message += `\n----------------------------------\n`;
+            message += `*कुल जम्मा रकम: रु. ${grandTotal.toLocaleString()}*\n`;
+            message += `----------------------------------\n`;
+
+            if (custName) message += `👤 *ग्राहकको नाम:* ${custName}\n`;
+            if (custAddress) message += `📍 *ठेगाना:* ${custAddress}\n`;
+
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        };
+
+        window.chatDirectWhatsApp = function() {
+            const phone = storeSettings.whatsappNumber.replace(/[^0-9]/g, '');
+            const text = encodeURIComponent("नमस्ते Maideb Traders! मलाई सामानको बारेमा जानकारी चाहिएको थियो।");
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        };
+
+        // ==================== ADMIN PANEL LOGIC ====================
+
+        window.openAdminModal = function() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            if (isAdminLoggedIn) {
+                showAdminDashboard();
+            } else {
+                document.getElementById('admin-login-view').classList.remove('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+                document.getElementById('admin-password-input').value = '';
+            }
+        };
+
+        window.closeAdminModal = function() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        };
+
+        window.handleAdminLogin = function(e) {
+            e.preventDefault();
+            const inputPass = document.getElementById('admin-password-input').value;
+            if (inputPass === storeSettings.adminPassword) {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-btn-text').textContent = 'एडमिन प्यानल';
+                showAdminDashboard();
+                showToast("एडमिन लगइन सफल भयो!");
+            } else {
+                showToast("गलत पासवर्ड! पुनः प्रयास गर्नुहोस्।", "error");
+            }
+        };
+
+        window.logoutAdmin = function() {
+            isAdminLoggedIn = false;
+            document.getElementById('admin-btn-text').textContent = 'एडमिन लगइन';
+            closeAdminModal();
+            showToast("लगआउट भयो", "info");
+        };
+
+        function showAdminDashboard() {
+            document.getElementById('admin-login-view').classList.add('hidden');
+            document.getElementById('admin-dashboard-view').classList.remove('hidden');
+            renderAdminProducts();
+            updateWhatsAppDisplay();
+        }
+
+        window.switchAdminTab = function(tab) {
+            const prodTab = document.getElementById('admin-tab-products');
+            const setTab = document.getElementById('admin-tab-settings');
+            const btnProd = document.getElementById('tab-products');
+            const btnSet = document.getElementById('tab-settings');
+
+            if (tab === 'products') {
+                prodTab.classList.remove('hidden');
+                setTab.classList.add('hidden');
+                btnProd.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-800 text-white";
+                btnSet.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+            } else {
+                prodTab.classList.add('hidden');
+                setTab.classList.remove('hidden');
+                btnSet.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-800 text-white";
+                btnProd.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+            }
+        };
+
+        function renderAdminProducts() {
+            const tbody = document.getElementById('admin-products-list');
+            tbody.innerHTML = products.map(p => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-medium text-slate-800">${p.name}</td>
+                    <td class="p-3 text-xs text-slate-500">${p.category}</td>
+                    <td class="p-3">
+                        <div class="flex items-center gap-1">
+                            <span class="text-slate-400 text-xs">रु.</span>
+                            <input type="number" value="${p.price}" onchange="quickUpdatePrice('${p.id}', this.value)"
+                                class="w-24 px-2 py-1 text-sm font-bold text-emerald-800 border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-600">
+                        </div>
+                    </td>
+                    <td class="p-3 text-xs text-slate-600">${p.unit}</td>
+                    <td class="p-3 text-right space-x-2">
+                        <button onclick="editProduct('${p.id}')" class="text-blue-600 hover:text-blue-800 text-xs font-semibold">
+                            <i class="fa-solid fa-pen"></i> एडिट
+                        </button>
+                        <button onclick="deleteProduct('${p.id}')" class="text-red-600 hover:text-red-800 text-xs font-semibold">
+                            <i class="fa-solid fa-trash"></i> हटाउनुहोस्
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Quick inline rate update
+        window.quickUpdatePrice = async function(id, newPrice) {
+            const priceNum = parseFloat(newPrice);
+            if (isNaN(priceNum) || priceNum <= 0) {
+                showToast("मान्य रेट लेख्नुहोस्", "error");
+                return;
+            }
+            if (!db || !currentUser) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'products', id);
+                await updateDoc(docRef, { price: priceNum });
+                showToast("रेट अपडेट भयो! ग्राहकले अब नयाँ रेट देख्नेछन्।");
+            } catch (err) {
+                console.error(err);
+                showToast("रेट अपडेट गर्न समस्या भयो", "error");
+            }
+        };
+
+        // Add or Update Product Form
+        window.saveProduct = async function(e) {
+            e.preventDefault();
+            if (!db || !currentUser) return;
+
+            const id = document.getElementById('edit-product-id').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const price = parseFloat(document.getElementById('prod-price').value);
+            const unit = document.getElementById('prod-unit').value.trim();
+
+            try {
+                if (id) {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'products', id);
+                    await updateDoc(docRef, { name, category, price, unit });
+                    showToast("सामानको विवरण अपडेट भयो!");
+                } else {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+                    await addDoc(colRef, { name, category, price, unit });
+                    showToast("नयाँ सामान सफलतापूर्वक थपियो!");
+                }
+                resetProductForm();
+            } catch (err) {
+                console.error(err);
+                showToast("सामान सेभ गर्न समस्या भयो", "error");
+            }
+        };
+
+        window.editProduct = function(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('edit-product-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-unit').value = p.unit;
+
+            document.getElementById('form-title').textContent = "सामान विवरण संशोधन (Edit)";
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+        };
+
+        window.resetProductForm = function() {
+            document.getElementById('product-form').reset();
+            document.getElementById('edit-product-id').value = '';
+            document.getElementById('form-title').textContent = "नयाँ सामान थप्नुहोस्";
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+        };
+
+        window.deleteProduct = async function(id) {
+            if (!db || !currentUser) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'products', id);
+                await deleteDoc(docRef);
+                showToast("सामान हटाइयो", "info");
+            } catch (err) {
+                console.error(err);
+                showToast("सामान हटाउन समस्या भयो", "error");
+            }
+        };
+
+        window.saveAdminSettings = async function() {
+            if (!db || !currentUser) return;
+            const newWa = document.getElementById('setting-whatsapp').value.trim().replace(/[^0-9]/g, '');
+            const newPass = document.getElementById('setting-password').value.trim();
+
+            if (!newWa || !newPass) {
+                showToast("व्हाट्सएप नम्बर र पासवर्ड खाली हुनुहुँदैन", "error");
+                return;
+            }
+
+            try {
+                const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'storeConfig');
+                await setDoc(settingsDocRef, {
+                    whatsappNumber: newWa,
+                    adminPassword: newPass
+                });
+                showToast("व्हाट्सएप नम्बर र पासवर्ड सेभ भयो!");
+            } catch (err) {
+                console.error(err);
+                showToast("सेटिङ सेभ गर्न समस्या भयो", "error");
+            }
+        };
+
+        // Start App
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
