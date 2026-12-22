@@ -10,6 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tesseract.js for Camera/Photo OCR (Copy to Text) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <style>
         body {
             font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
@@ -40,6 +42,15 @@
         }
         .animate-float {
             animation: floatSlow 4s ease-in-out infinite;
+        }
+        @keyframes pulseMic {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+            50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        }
+        .mic-recording {
+            animation: pulseMic 1.2s infinite;
+            background-color: #dc2626 !important;
+            color: #ffffff !important;
         }
         ::-webkit-scrollbar { width: 7px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
@@ -317,7 +328,7 @@
         <div class="bg-white/95 backdrop-blur-md p-4 rounded-3xl shadow-sm border border-slate-200/80 mb-7 flex flex-col md:flex-row gap-4 justify-between items-center">
             <div class="relative w-full md:w-80">
                 <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-emerald-700"></i>
-                <input type="text" id="search-input" oninput="filterProducts()" placeholder="सामान खोज्नुहोस् (उदा: पार्लेजी, वाईवाई, मेहन्दी, कपी)..." 
+                <input type="text" id="search-input" oninput="filterProducts()" placeholder="सामान खोज्नुहोस् (उदा: ढिक्यानुन, मह, कफी, कपी)..." 
                     class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition">
             </div>
 
@@ -478,7 +489,7 @@
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-shield-halved text-amber-400 text-lg"></i>
                     <div>
-                        <h3 class="font-bold text-base sm:text-lg leading-tight">ओनर एडमिन र डिलर अर्डर प्यानल (Owner Only)</h3>
+                        <h3 class="font-bold text-base sm:text-lg leading-tight">ओनर एडमिन र स्मार्ट डिलर अर्डर प्यानल (Owner Only)</h3>
                         <p class="text-[10px] text-emerald-300">Ehitbasanta Bhataraaie • गोप्य पासवर्ड सुरक्षित प्रणाली</p>
                     </div>
                 </div>
@@ -576,7 +587,7 @@
                             <i class="fa-solid fa-boxes-stacked mr-1"></i> सामान र रेट एडिट
                         </button>
                         <button onclick="switchAdminTab('dealers')" id="tab-dealers" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-emerald-950 hover:bg-amber-200 border border-amber-300">
-                            <i class="fa-solid fa-truck-fast mr-1 text-emerald-800"></i> डिलरलाई सामान अर्डर (WhatsApp)
+                            <i class="fa-solid fa-truck-fast mr-1 text-emerald-800"></i> स्मार्ट डिलर अर्डर (Voice/Camera)
                         </button>
                         <button onclick="switchAdminTab('photos')" id="tab-photos" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
                             <i class="fa-solid fa-image mr-1"></i> फोटो ग्यालरी
@@ -658,42 +669,122 @@
                     </div>
                 </div>
 
-                <!-- TAB B: DEALER WHATSAPP RESTOCK ORDER SYSTEM (OWNER EXCLUSIVE) -->
+                <!-- TAB B: SMART DEALER WHATSAPP RESTOCK ORDER SYSTEM (FIXED VOICE + CAMERA OCR + PHOTO SHARE) -->
                 <div id="admin-tab-dealers" class="hidden space-y-5">
                     <div class="bg-gradient-to-r from-emerald-900 to-emerald-950 text-white p-4 rounded-2xl border border-amber-400">
                         <h4 class="font-extrabold text-amber-300 text-base flex items-center gap-2">
-                            <i class="fa-solid fa-truck-ramp-box"></i> डिलरलाई सिधै व्हाट्सएपमा सामान मगाउने प्रणाली (Owner Exclusive)
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> स्मार्ट डिलर अर्डर: बोलेर, स्क्यान गरेर वा फोटो सेयर गरी WhatsApp पठाउनुहोस्!
                         </h4>
                         <p class="text-xs text-emerald-100 mt-1">
-                            पसलमा सिध्दिएको सामानमा <strong>टिक (✓)</strong> लगाउनुहोस्, कति परिमाण (कार्टुन/बोरा/पिस) मगाउने हो लेख्नुहोस् र तलबाट डिलर छानेर एकै क्लिकमा व्हाट्सएपमा अर्डर पठाउनुहोस्। टाइप गरिरहनु पर्दैन!
+                            माइकको भाषा छान्नुहोस् (<strong>नेपाली</strong> वा <strong>हिन्दी/देवनागरी</strong>) अनि बोल्नुहोस्। कपीको फोटो खिच्नुहोस्—त्यसको <strong>टेक्स्ट</strong> बन्छ र <strong>फोटो नै</strong> सिधै WhatsApp मा सेयर गर्न पनि मिल्छ।
                         </p>
                     </div>
 
-                    <!-- Step 1: Add & Select Dealer -->
+                    <!-- NEW: FIXED VOICE RECORD & CAMERA OCR + PHOTO SHARE BOX -->
+                    <div class="bg-gradient-to-br from-amber-50 via-white to-emerald-50 border-2 border-emerald-500/70 rounded-2xl p-4 shadow-md space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h5 class="font-extrabold text-emerald-950 text-sm flex items-center gap-1.5">
+                                    <i class="fa-solid fa-microphone-lines text-red-600"></i>
+                                    स्मार्ट म्यासेज बक्स (बोलेर टाइप + कपी स्क्यान + फोटो सेयर)
+                                </h5>
+                                <p class="text-[11px] text-slate-600">बोल्दाखेरि माइकले नसुनेमा छेउको भाषा <strong>हिन्दी (hi-IN)</strong> छान्नुहोस्—नेपाली देवनागरीमै राम्रो टाइप हुन्छ।</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <!-- Language Selector for Voice -->
+                                <select id="voice-lang-select" class="px-2 py-2 bg-white border border-slate-300 rounded-xl text-[11px] font-bold text-slate-700">
+                                    <option value="ne-NP">नेपाली (ne-NP)</option>
+                                    <option value="hi-IN">हिन्दी/देवनागरी (hi-IN)</option>
+                                </select>
+
+                                <!-- Voice Record Button -->
+                                <button type="button" id="voice-record-btn" onclick="toggleNepaliVoiceInput()" class="px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
+                                    <i class="fa-solid fa-microphone"></i>
+                                    <span id="voice-btn-label">बोल्नुहोस्</span>
+                                </button>
+
+                                <!-- Camera / Photo OCR Button -->
+                                <label for="ocr-camera-input" class="cursor-pointer px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
+                                    <i class="fa-solid fa-camera"></i>
+                                    <span>कपीको फोटो स्क्यान</span>
+                                </label>
+                                <input type="file" id="ocr-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleCameraOCR(event)">
+
+                                <!-- Clear Smart Box -->
+                                <button type="button" onclick="clearSmartOrderText()" class="px-2.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold" title="खाली गर्नुहोस्">
+                                    <i class="fa-solid fa-eraser"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- OCR / Voice Status Bar -->
+                        <div id="smart-input-status" class="hidden text-xs font-bold px-3 py-2 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i>
+                            <span id="smart-input-status-text">प्रशोधन हुँदैछ...</span>
+                        </div>
+
+                        <!-- Preview of Captured Photo for Direct WhatsApp Share -->
+                        <div id="captured-photo-preview-box" class="hidden flex items-center justify-between gap-3 bg-sky-50 border border-sky-200 p-2.5 rounded-xl">
+                            <div class="flex items-center gap-2.5">
+                                <img id="captured-photo-thumb" src="" class="w-12 h-12 rounded-lg object-cover border border-sky-300">
+                                <div class="text-xs">
+                                    <p class="font-bold text-sky-950">तपाईंको खिचेको फोटो तयार छ!</p>
+                                    <p class="text-[11px] text-sky-700">यो फोटो सिधै WhatsApp मा सेयर गर्न दायाँको बटन थिच्नुहोस्।</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="shareCapturedPhotoToWhatsApp()" class="px-3.5 py-2 bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold rounded-xl shadow flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-share-nodes"></i> फोटो सेयर
+                            </button>
+                        </div>
+
+                        <!-- Smart Textarea -->
+                        <textarea id="smart-dealer-text" rows="4" oninput="updateSmartPreviewCount()" placeholder="यहाँ माइक थिचेर बोल्नुहोस् (उदा: चिनी १० केजी, ढिक्यानुन २० केजी, वाईवाई ५ कार्टुन...) वा कपीमा लेखेको लिस्टको फोटो खिच्नुहोस्..." 
+                            class="w-full p-3 text-sm bg-white border-2 border-slate-300 rounded-xl focus:outline-none focus:border-emerald-600 leading-relaxed font-medium"></textarea>
+
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <span class="text-[11px] font-bold text-slate-500">
+                                <i class="fa-solid fa-check-double text-emerald-600 mr-1"></i>डिलर तलबाट छानेर सिधै WhatsApp मा पठाउन सकिन्छ।
+                            </span>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="copySmartOrderText()" class="px-3 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs">
+                                    <i class="fa-regular fa-copy mr-1"></i> कपी
+                                </button>
+                                <button type="button" onclick="sendSmartTextToDealerWhatsApp()" class="px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white font-extrabold rounded-xl text-xs sm:text-sm shadow flex items-center gap-2 transition">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>यो म्यासेज डिलरलाई WhatsApp पठाउनुहोस्</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Add, Save & Select Dealer -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                         <div class="lg:col-span-5 bg-amber-50 border border-amber-200 p-4 rounded-2xl space-y-3">
-                            <h5 class="font-extrabold text-emerald-950 text-sm">१. डिलरको नाम र WhatsApp नम्बर सेभ गर्नुहोस्</h5>
+                            <h5 class="font-extrabold text-emerald-950 text-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-address-book text-emerald-700"></i>
+                                १. डिलरको नाम र WhatsApp नम्बर सेभ गर्नुहोस्
+                            </h5>
                             <form onsubmit="addDealer(event)" class="space-y-2.5">
                                 <input type="text" id="dealer-name-input" required placeholder="डिलरको नाम (उदा: महाकाली होलसेल डिलर)" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl">
                                 <input type="text" id="dealer-phone-input" required placeholder="WhatsApp नम्बर (उदा: 98XXXXXXXX)" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl">
-                                <button type="submit" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold rounded-xl shadow">
-                                    <i class="fa-solid fa-plus mr-1"></i> नयाँ डिलर थप्नुहोस्
+                                <button type="submit" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold rounded-xl shadow flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-floppy-disk"></i> डिलर सेभ गर्नुहोस् (Save Dealer)
                                 </button>
                             </form>
 
                             <div class="pt-2 border-t border-amber-200">
                                 <label class="block text-xs font-extrabold text-slate-700 mb-1.5">अर्डर पठाउने डिलर छान्नुहोस्:</label>
-                                <select id="selected-dealer-select" class="w-full px-3 py-2.5 text-sm font-bold bg-white border-2 border-emerald-600 rounded-xl text-emerald-950">
+                                <select id="selected-dealer-select" onchange="updateDealerTickedCount()" class="w-full px-3 py-2.5 text-sm font-bold bg-white border-2 border-emerald-600 rounded-xl text-emerald-950">
                                     <option value="">-- डिलर छान्नुहोस् --</option>
                                 </select>
-                                <div id="dealers-manage-list" class="mt-2.5 space-y-1.5 max-h-32 overflow-y-auto"></div>
+                                <div id="dealers-manage-list" class="mt-2.5 space-y-1.5 max-h-40 overflow-y-auto"></div>
                             </div>
                         </div>
 
-                        <!-- Step 2: Tick Finished Items & Quantities -->
+                        <!-- Step 2: Tick Finished Items & Quantities (Optional Checklist) -->
                         <div class="lg:col-span-7 bg-white border border-slate-200 p-4 rounded-2xl flex flex-col space-y-3">
                             <div class="flex flex-wrap justify-between items-center gap-2">
-                                <h5 class="font-extrabold text-slate-800 text-sm">२. सिध्दिएको सामानमा टिक (✓) लगाई केजी/बोरा/पिस छान्नुहोस्</h5>
+                                <h5 class="font-extrabold text-slate-800 text-sm">२. (वैकल्पिक) लिस्टबाट टिक (✓) लगाएर पठाउनुहोस्</h5>
                                 <div class="flex flex-wrap items-center gap-1.5">
                                     <button type="button" onclick="saveDealerSelectionPreset()" class="text-[11px] bg-emerald-100 text-emerald-900 hover:bg-emerald-200 border border-emerald-300 font-bold px-2.5 py-1 rounded-lg">
                                         <i class="fa-solid fa-floppy-disk mr-1"></i>सेभ गर्नुहोस्
@@ -731,7 +822,7 @@
 
                             <input type="text" id="dealer-item-search" oninput="renderDealerChecklist()" placeholder="सामान खोजेर टिक लगाउनुहोस्..." class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
 
-                            <div id="dealer-items-checklist" class="flex-1 overflow-y-auto max-h-60 border border-slate-200 rounded-xl divide-y divide-slate-100"></div>
+                            <div id="dealer-items-checklist" class="flex-1 overflow-y-auto max-h-52 border border-slate-200 rounded-xl divide-y divide-slate-100"></div>
 
                             <!-- Instant Live WhatsApp Message Preview -->
                             <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
@@ -750,7 +841,7 @@
                                 <span class="text-xs font-bold text-slate-700">टिक लगाइएको सामान: <span id="dealer-ticked-count" class="text-emerald-800 font-extrabold text-sm">0</span> ओटा</span>
                                 <button onclick="sendDealerOrderWhatsApp()" class="px-5 py-3 bg-green-600 hover:bg-green-700 text-white font-extrabold rounded-xl text-xs sm:text-sm shadow-lg flex items-center gap-2 transition transform hover:scale-[1.02]">
                                     <i class="fa-brands fa-whatsapp text-lg"></i>
-                                    <span>छानिएको डिलरलाई तुरुन्त WhatsApp पठाउनुहोस्</span>
+                                    <span>टिक लिस्ट डिलरलाई WhatsApp पठाउनुहोस्</span>
                                 </button>
                             </div>
                         </div>
@@ -829,6 +920,11 @@
         let selectedCategory = 'All';
         let isAdminLoggedIn = false;
 
+        // Voice & Photo Share State
+        let recognition = null;
+        let isRecordingVoice = false;
+        let lastCapturedPhotoFile = null;
+
         let storeSettings = {
             whatsappNumber: '9779740846706',
             adminPassword: 'admin123',
@@ -839,8 +935,17 @@
         // Visual Icon & Color Helper for every product item
         function getProductVisualBadge(name, category) {
             const n = name.toLowerCase();
-            if (n.includes('बिस्कुट') || n.includes('पार्लेजी') || n.includes('choco') || n.includes('son papdi') || n.includes('मिठाई')) {
+            if (n.includes('बिस्कुट') || n.includes('पार्लेजी') || n.includes('choco') || n.includes('son papdi') || n.includes('मिठाई') || n.includes('मह')) {
                 return { icon: 'fa-cookie-bite', bg: 'bg-amber-100', color: 'text-amber-700', border: 'border-amber-300' };
+            }
+            if (n.includes('कफी') || n.includes('coffee')) {
+                return { icon: 'fa-mug-hot', bg: 'bg-amber-900/15', color: 'text-amber-950', border: 'border-amber-700/40' };
+            }
+            if (n.includes('सेल') || n.includes('cell')) {
+                return { icon: 'fa-battery-full', bg: 'bg-indigo-100', color: 'text-indigo-700', border: 'border-indigo-300' };
+            }
+            if (n.includes('bra') || n.includes('panty') || n.includes('ब्रा') || n.includes('पेन्टी')) {
+                return { icon: 'fa-shirt', bg: 'bg-pink-100', color: 'text-pink-700', border: 'border-pink-300' };
             }
             if (n.includes('चाउचाउ') || n.includes('pasta')) {
                 return { icon: 'fa-bowl-food', bg: 'bg-orange-100', color: 'text-orange-700', border: 'border-orange-300' };
@@ -851,7 +956,7 @@
             if (n.includes('तेल')) {
                 return { icon: 'fa-bottle-droplet', bg: 'bg-amber-50', color: 'text-amber-600', border: 'border-amber-300' };
             }
-            if (n.includes('चिनी') || n.includes('noon') || n.includes('सोडा') || n.includes('मसाला') || n.includes('बेसार') || n.includes('जिरा') || n.includes('धनिया') || n.includes('जुवानो') || n.includes('ल्वाङ') || n.includes('चियापत्ती') || n.includes('खुर्सानी')) {
+            if (n.includes('चिनी') || n.includes('नुन') || n.includes('noon') || n.includes('सोडा') || n.includes('मसाला') || n.includes('बेसार') || n.includes('जिरा') || n.includes('धनिया') || n.includes('जुवानो') || n.includes('ल्वाङ') || n.includes('चियापत्ती') || n.includes('खुर्सानी') || n.includes('मिर्च') || n.includes('मेथी') || n.includes('केरा पकाउने')) {
                 return { icon: 'fa-mortar-pestle', bg: 'bg-red-50', color: 'text-red-700', border: 'border-red-200' };
             }
             if (n.includes('dal') || n.includes('दाल') || n.includes('सोयाबीन') || n.includes('ममफली')) {
@@ -863,7 +968,7 @@
             if (n.includes('डायपर') || n.includes('प्याड')) {
                 return { icon: 'fa-shield-heart', bg: 'bg-rose-100', color: 'text-rose-700', border: 'border-rose-300' };
             }
-            if (n.includes('चुरोट') || n.includes('बिडी') || n.includes('surti') || n.includes('radha') || n.includes('मेगा') || n.includes('मन्जु') || n.includes('lighter') || n.includes('सलाई')) {
+            if (n.includes('चुरोट') || n.includes('बिडी') || n.includes('surti') || n.includes('सुर्ती') || n.includes('सुरुती') || n.includes('radha') || n.includes('मेगा') || n.includes('मन्जु') || n.includes('lighter') || n.includes('सलाई')) {
                 return { icon: 'fa-fire-flame-curved', bg: 'bg-slate-200', color: 'text-slate-700', border: 'border-slate-300' };
             }
             if (n.includes('gum') || n.includes('hajmola')) {
@@ -882,7 +987,7 @@
             return { icon: 'fa-box-open', bg: 'bg-emerald-50', color: 'text-emerald-700', border: 'border-emerald-200' };
         }
 
-        // Complete Store Catalog (Kirana, Cosmetics & Stationery)
+        // Complete Store Catalog (Existing Items Preserved + New Items Added)
         const starterProducts = [
             // --- KIRANA ITEMS ---
             { id: "k1", name: "एंग्री बर्ड बिस्कुट (Angry Bird Biscuit)", category: "Kirana", price: 10, unit: "प्रति पिस" },
@@ -964,6 +1069,22 @@
             { id: "k77", name: "Son Papdi (सोन पापडी)", category: "Kirana", price: 5, unit: "प्रति पिस" },
             { id: "k78", name: "Fevikwik (फेभिक्विक)", category: "Kirana", price: 10, unit: "प्रति पिस" },
 
+            // --- NEWLY ADDED KIRANA ITEMS ---
+            { id: "k79", name: "ढिक्यानुन (Dhikya Nun)", category: "Kirana", price: 20, unit: "प्रति केजी" },
+            { id: "k80", name: "मह (Honey)", category: "Kirana", price: 650, unit: "प्रति केजी" },
+            { id: "k81", name: "श्यामबल सुरुती (Shyambal Surti)", category: "Kirana", price: 10, unit: "प्रति पिस" },
+            { id: "k82", name: "American Coffee (अमेरिकन कफी)", category: "Kirana", price: 40, unit: "प्रति पाउच" },
+            { id: "k83", name: "Milk Coffee (मिल्क कफी)", category: "Kirana", price: 30, unit: "प्रति पाउच" },
+            { id: "k84", name: "खाने सोडा (Khane Soda)", category: "Kirana", price: 5, unit: "प्रति पिस" },
+            { id: "k85", name: "केरा पकाउने औषधि (Kera Pakaune Ausadhi)", category: "Kirana", price: 5, unit: "प्रति पिस" },
+            { id: "k86", name: "सुकेको खुर्सानी प्याकेट (Dry Chilli ₹10)", category: "Kirana", price: 10, unit: "प्रति पिस" },
+            { id: "k87", name: "ल्वाङ सानो (Cloves ₹10)", category: "Kirana", price: 10, unit: "प्रति पिस" },
+            { id: "k88", name: "खडा मसला (Khada Masala)", category: "Kirana", price: 20, unit: "प्रति पिस" },
+            { id: "k89", name: "तिमला मिर्च पाउडर (Timla Mirch Powder)", category: "Kirana", price: 140, unit: "प्रति प्याकेट" },
+            { id: "k90", name: "कस्तूरी मेथी (Kasturi Methi)", category: "Kirana", price: 100, unit: "प्रति प्याकेट" },
+            { id: "k91", name: "घडी सेल (Watch Cell / Battery)", category: "Kirana", price: 30, unit: "प्रति जोडा" },
+            { id: "k92", name: "रिमोट सेल (Remote Cell / Battery)", category: "Kirana", price: 30, unit: "प्रति जोडा" },
+
             // --- COSMETICS ITEMS ---
             { id: "c1", name: "निशा मेहन्दी (Nisha Mehandi)", category: "Cosmetics", price: 20, unit: "प्रति पिस" },
             { id: "c2", name: "हेयर कलर (Hair Color)", category: "Cosmetics", price: 50, unit: "प्रति पिस" },
@@ -974,6 +1095,10 @@
             { id: "c7", name: "सौन्दर्य फेसवास (Saundarya Face Wash)", category: "Cosmetics", price: 130, unit: "प्रति पिस" },
             { id: "c8", name: "ग्लिसरीन (Glycerine)", category: "Cosmetics", price: 50, unit: "प्रति पिस" },
 
+            // --- NEWLY ADDED COSMETICS / GARMENTS ITEMS ---
+            { id: "c9", name: "Bra (ब्रा)", category: "Cosmetics", price: 200, unit: "प्रति पिस" },
+            { id: "c10", name: "Panty (पेन्टी)", category: "Cosmetics", price: 200, unit: "प्रति पिस" },
+
             // --- STATIONERY ITEMS ---
             { id: "s1", name: "कपी सानो (Notebook ₹10)", category: "Stationery", price: 10, unit: "प्रति पिस" },
             { id: "s2", name: "कपी (Notebook ₹20)", category: "Stationery", price: 20, unit: "प्रति पिस" },
@@ -983,6 +1108,20 @@
             { id: "s6", name: "ज्यामिति बक्स (Geometry Box ₹100)", category: "Stationery", price: 100, unit: "प्रति पिस" },
             { id: "s7", name: "ज्यामिति बक्स प्रिमियम (Geometry Box ₹150)", category: "Stationery", price: 150, unit: "प्रति पिस" }
         ];
+
+        // Ensure newly added starter items are merged into existing localStorage seamlessly
+        function mergeMissingStarterProducts() {
+            const existingIds = new Set(products.map(p => p.id));
+            const existingNames = new Set(products.map(p => p.name.toLowerCase().trim()));
+            let addedCount = 0;
+            for (const sp of starterProducts) {
+                if (!existingIds.has(sp.id) && !existingNames.has(sp.name.toLowerCase().trim())) {
+                    products.push({ ...sp });
+                    addedCount++;
+                }
+            }
+            if (addedCount > 0) saveLocalBackup();
+        }
 
         // Safe In-Memory + Storage Backup Helpers
         function saveLocalBackup() {
@@ -1003,8 +1142,12 @@
                 const savedDealers = window.localStorage?.getItem('maideb_dealers_v2');
                 const savedDealerOrders = window.localStorage?.getItem('maideb_dealer_orders_v2');
                 if (savedSettings) storeSettings = { ...storeSettings, ...JSON.parse(savedSettings) };
-                if (savedProducts) products = JSON.parse(savedProducts);
-                else products = [...starterProducts];
+                if (savedProducts) {
+                    products = JSON.parse(savedProducts);
+                    mergeMissingStarterProducts();
+                } else {
+                    products = [...starterProducts];
+                }
                 if (savedPhotos) customPhotos = JSON.parse(savedPhotos);
                 if (savedDealers) dealers = JSON.parse(savedDealers);
                 if (savedDealerOrders) dealerOrderSelection = JSON.parse(savedDealerOrders);
@@ -1023,8 +1166,238 @@
             setTimeout(() => {
                 toast.style.opacity = '0';
                 setTimeout(() => toast.remove(), 300);
-            }, 3200);
+            }, 3400);
         };
+
+        // ==================== FIXED VOICE TO TEXT (NEPALI + HINDI FALLBACK) ====================
+
+        window.toggleNepaliVoiceInput = async function() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const btn = document.getElementById('voice-record-btn');
+            const label = document.getElementById('voice-btn-label');
+            const statusBox = document.getElementById('smart-input-status');
+            const statusText = document.getElementById('smart-input-status-text');
+            const textarea = document.getElementById('smart-dealer-text');
+            const selectedLang = document.getElementById('voice-lang-select')?.value || 'ne-NP';
+
+            if (!SpeechRecognition) {
+                showToast("तपाईंको ब्राउजरमा भ्वाइस टाइपिंग सपोर्ट छैन। कृपया Google Chrome प्रयोग गर्नुहोस्।", "error");
+                return;
+            }
+
+            if (isRecordingVoice && recognition) {
+                try { recognition.stop(); } catch (e) {}
+                return;
+            }
+
+            // Explicitly trigger the browser's microphone permission popup immediately on click
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    // Stop the temporary stream right away so SpeechRecognition can use the mic cleanly
+                    stream.getTracks().forEach(track => track.stop());
+                } catch (permErr) {
+                    showToast("माइकको अनुमति पाइएन! कृपया ब्राउजरको माथि ताला (Lock/Settings) आइकनमा थिचेर Microphone लाई Allow गर्नुहोस्।", "error");
+                    return;
+                }
+            }
+
+            try {
+                recognition = new SpeechRecognition();
+                recognition.lang = selectedLang;
+                recognition.continuous = false; // Safer on mobile Chrome so it doesn't freeze or duplicate
+                recognition.interimResults = true;
+                recognition.maxAlternatives = 1;
+
+                const prefix = textarea.value.trim() ? textarea.value.trim() + '\n' : '';
+                let finalResult = '';
+
+                recognition.onstart = () => {
+                    isRecordingVoice = true;
+                    btn.classList.add('mic-recording');
+                    label.textContent = 'सुन्दैछ...';
+                    statusBox.classList.remove('hidden');
+                    statusText.textContent = selectedLang === 'ne-NP'
+                        ? 'नेपालीमा बोल्नुहोस्... (उदा: "चिनी १० केजी")'
+                        : 'हिन्दी/देवनागरीमा बोल्नुहोस्...';
+                };
+
+                recognition.onresult = (event) => {
+                    let interim = '';
+                    finalResult = '';
+                    for (let i = 0; i < event.results.length; i++) {
+                        const transcript = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) {
+                            finalResult += transcript + ' ';
+                        } else {
+                            interim += transcript;
+                        }
+                    }
+                    textarea.value = prefix + (finalResult + interim).trim();
+                };
+
+                recognition.onerror = (event) => {
+                    isRecordingVoice = false;
+                    btn.classList.remove('mic-recording');
+                    label.textContent = 'बोल्नुहोस्';
+                    statusBox.classList.add('hidden');
+                    if (event.error === 'not-allowed') {
+                        showToast("कृपया ब्राउजरको Settings बाट Microphone (माइक) को अनुमति दिनुहोस्।", "error");
+                    } else if (event.error === 'no-speech') {
+                        showToast("आवाज सुनिएन। कृपया फेरि माइक थिचेर स्पष्ट बोल्नुहोस्।", "error");
+                    } else if (event.error === 'language-not-supported') {
+                        showToast("यो डिभाइसमा नेपाली सपोर्ट छैन। छेउबाट 'हिन्दी/देवनागरी (hi-IN)' छान्नुहोस्।", "error");
+                    } else {
+                        showToast("माइक त्रुटि: " + event.error + " (छेउबाट hi-IN छानी प्रयास गर्नुहोस्)", "error");
+                    }
+                };
+
+                recognition.onend = () => {
+                    isRecordingVoice = false;
+                    btn.classList.remove('mic-recording');
+                    label.textContent = 'बोल्नुहोस्';
+                    statusBox.classList.add('hidden');
+                    if (finalResult.trim()) {
+                        showToast("बोलेको कुरा टाइप भयो! थप बोल्न फेरि माइक थिच्नुहोस्।");
+                    }
+                };
+
+                recognition.start();
+            } catch (e) {
+                isRecordingVoice = false;
+                btn.classList.remove('mic-recording');
+                label.textContent = 'बोल्नुहोस्';
+                statusBox.classList.add('hidden');
+                showToast("माइक सुरु गर्न सकिएन। कृपया Google Chrome प्रयोग गर्नुहोस्।", "error");
+            }
+        };
+
+        // ==================== CAMERA / PHOTO OCR + DIRECT PHOTO SHARE ====================
+
+        window.handleCameraOCR = async function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            // Save file so user can share the actual photo directly to WhatsApp
+            lastCapturedPhotoFile = file;
+            const thumbBox = document.getElementById('captured-photo-preview-box');
+            const thumbImg = document.getElementById('captured-photo-thumb');
+            try {
+                thumbImg.src = URL.createObjectURL(file);
+                thumbBox.classList.remove('hidden');
+            } catch (e) {}
+
+            const statusBox = document.getElementById('smart-input-status');
+            const statusText = document.getElementById('smart-input-status-text');
+            const textarea = document.getElementById('smart-dealer-text');
+
+            statusBox.classList.remove('hidden');
+            statusText.textContent = 'फोटोबाट टेक्स्ट स्क्यान हुँदैछ... कृपया केही सेकेन्ड पर्खनुहोस्।';
+
+            try {
+                if (typeof Tesseract === 'undefined') {
+                    throw new Error('OCR इन्जिन लोड भएन। इन्टरनेट चेक गर्नुहोस्।');
+                }
+
+                const result = await Tesseract.recognize(file, 'nep+eng', {
+                    logger: (m) => {
+                        if (m.status === 'recognizing text') {
+                            const pct = Math.round((m.progress || 0) * 100);
+                            statusText.textContent = `फोटो पढ्दैछ: ${pct}% सम्पन्न...`;
+                        }
+                    }
+                });
+
+                const extractedText = (result?.data?.text || '').trim();
+                if (extractedText) {
+                    textarea.value = textarea.value.trim()
+                        ? textarea.value.trim() + '\n' + extractedText
+                        : extractedText;
+                    showToast("फोटोको टेक्स्ट तयार भयो! फोटो नै पठाउन 'फोटो सेयर' बटन थिच्नुहोस्।");
+                } else {
+                    showToast("अक्षर स्पष्ट देखिएनन् तर तपाईंले 'फोटो सेयर' बटनबाट सिधै फोटो पठाउन सक्नुहुन्छ।", "info");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("स्क्यान असफल भयो। तर 'फोटो सेयर' बाट फोटो सिधै WhatsApp मा पठाउन मिल्छ।", "info");
+            } finally {
+                statusBox.classList.add('hidden');
+                event.target.value = '';
+            }
+        };
+
+        window.shareCapturedPhotoToWhatsApp = async function() {
+            if (!lastCapturedPhotoFile) {
+                showToast("पहिले क्यामेराबाट फोटो खिच्नुहोस्!", "error");
+                return;
+            }
+            const smartText = document.getElementById('smart-dealer-text').value.trim();
+            const shareText = smartText || 'नमस्ते! Maideb Traders and Suppliers बाट सामान अर्डर लिस्ट पठाएको छु।';
+
+            if (navigator.canShare && navigator.canShare({ files: [lastCapturedPhotoFile] })) {
+                try {
+                    await navigator.share({
+                        files: [lastCapturedPhotoFile],
+                        title: 'Maideb Traders Order Photo',
+                        text: shareText
+                    });
+                    showToast("फोटो सेयर खुल्यो—अब WhatsApp छान्नुहोस्!");
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        showToast("फोटो सेयर गर्न सकिएन। कृपया ग्यालरीबाट WhatsApp मा पठाउनुहोस्।", "error");
+                    }
+                }
+            } else {
+                showToast("तपाईंको ब्राउजरमा सिधै फोटो सेयर सपोर्ट छैन। कृपया टेक्स्ट मात्र पठाउनुहोस् वा WhatsApp एपबाट फोटो छान्नुहोस्।", "info");
+            }
+        };
+
+        window.copySmartOrderText = function() {
+            const text = document.getElementById('smart-dealer-text').value.trim();
+            if (!text) {
+                showToast("कपी गर्न पहिले केही लेख्नुहोस् वा बोल्नुहोस्।", "error");
+                return;
+            }
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast("म्यासेज कपी भयो!");
+        };
+
+        window.clearSmartOrderText = function() {
+            document.getElementById('smart-dealer-text').value = '';
+            lastCapturedPhotoFile = null;
+            document.getElementById('captured-photo-preview-box').classList.add('hidden');
+            showToast("स्मार्ट म्यासेज बक्स खाली गरियो।", "info");
+        };
+
+        window.updateSmartPreviewCount = function() {};
+
+        window.sendSmartTextToDealerWhatsApp = function() {
+            if (!isAdminLoggedIn) return;
+            const dealerId = document.getElementById('selected-dealer-select').value;
+            const dealer = dealers.find(d => d.id === dealerId);
+            if (!dealer) {
+                showToast("कृपया पहिले तलबाट अर्डर पठाउने डिलर छान्नुहोस् (वा नयाँ डिलर सेभ गर्नुहोस्)!", "error");
+                document.getElementById('selected-dealer-select').focus();
+                return;
+            }
+
+            const smartText = document.getElementById('smart-dealer-text').value.trim();
+            if (!smartText) {
+                showToast("कृपया पहिले माइक थिचेर बोल्नुहोस्, फोटो स्क्यान गर्नुहोस् वा सामान लेख्नुहोस्!", "error");
+                return;
+            }
+
+            let msg = `*नमस्ते ${dealer.name} जी!* 🙏\n*Maideb Traders and Suppliers* बाट तलका सामानहरू पठाइदिनुहुन अनुरोध छ:\n\n${smartText}\n\n----------------------------------\n📍 *पसल:* Maideb Traders and Suppliers\n👤 *प्रोप्राइटर:* Ehitbasanta Bhataraaie\n📞 *सम्पर्क:* +977 9740846706`;
+
+            window.open(`https://wa.me/${dealer.phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        };
+
+        // ==================== STANDARD IMAGE & MODAL HELPERS ====================
 
         window.openImagePreview = function(cardEl) {
             const img = cardEl.querySelector('img');
@@ -1121,6 +1494,7 @@
                     if (!snapshot.empty) {
                         products = [];
                         snapshot.forEach(d => products.push({ id: d.id, ...d.data() }));
+                        mergeMissingStarterProducts();
                         saveLocalBackup();
                         renderProducts();
                         if (isAdminLoggedIn) {
@@ -1415,6 +1789,9 @@
         };
 
         window.closeAdminModal = function() {
+            if (isRecordingVoice && recognition) {
+                try { recognition.stop(); } catch (e) {}
+            }
             document.getElementById('admin-modal').classList.add('hidden');
         };
 
@@ -1739,7 +2116,7 @@
             document.getElementById('dealer-name-input').value = '';
             document.getElementById('dealer-phone-input').value = '';
             renderDealersUI();
-            showToast(`डिलर "${name}" सुरक्षित गरियो!`);
+            showToast(`डिलर "${name}" सफलतापूर्वक सेभ गरियो!`);
         };
 
         window.deleteDealer = async function(id) {
@@ -1760,7 +2137,7 @@
             if (!select || !listDiv) return;
 
             const currentSelected = select.value;
-            select.innerHTML = `<option value="">-- डिलर छान्नुहोस् (${dealers.length} उपलब्ध) --</option>` +
+            select.innerHTML = `<option value="">-- डिलर छान्नुहोस् (${dealers.length} सेभ गरिएको) --</option>` +
                 dealers.map(d => `<option value="${d.id}">${d.name} (+${d.phone})</option>`).join('');
             if (currentSelected) select.value = currentSelected;
 
@@ -1773,7 +2150,7 @@
                             <span class="font-bold text-slate-800">${d.name}</span>
                             <span class="text-slate-500 ml-1">(+${d.phone})</span>
                         </div>
-                        <button type="button" onclick="deleteDealer('${d.id}')" class="text-red-500 hover:text-red-700 px-1.5">
+                        <button type="button" onclick="deleteDealer('${d.id}')" class="text-red-500 hover:text-red-700 px-1.5" title="हटाउनुहोस्">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
